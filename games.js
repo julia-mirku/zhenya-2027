@@ -40,7 +40,7 @@ const GAMES = {
         for (const [a, b, u, v] of [[110, 290, y, y2], [290, 110, y2, Y(n + 1)]]) { if (n === 4) break; const N = 9; g.beginPath(); g.moveTo(a, u); for (let i = 0; i < N; i++) { const x1 = lerp(a, b, i / N), x2 = lerp(a, b, (i + 1) / N), h = lerp(u, v, (i + 1) / N); g.lineTo(x1, h); g.lineTo(x2, h); } g.lineTo(b, v + 20); g.lineTo(a, u + 20); g.closePath(); g.fillStyle = a < b ? '#c9bfe0' : '#b3a6d2'; g.fill(); g.strokeStyle = INK; g.lineWidth = 2; g.stroke(); line([a, u - 44, b, v - 44], INK, 6); line([a, u - 44, b, v - 44], '#c9694f', 3); for (let i = 0; i <= 6; i++) { const x = lerp(a, b, i / 6), h = lerp(u, v, i / 6); line([x, h - 43, x, h - 4], '#5a4a7a', 2); } }
         box(-6, y, 118, 20, 2, '#d8cfea', INK, 2); if (n < 4) box(288, y2, 120, 20, 2, '#d8cfea', INK, 2); }
       if (S.p < .9) { const y = Y(0) - 120; box(114, y, 104, 40, 4, '#fff', INK, 2); txt('Лифт устал', 166, y + 13, 14, INK); txt('С Новым годом!', 166, y + 29, 12, '#c02a5a'); }
-      const f = S.p % 1; zh(S.p > 3.5 ? Math.max(me[0], 108) : me[0], Y(me[1]) + 5, 1.32, { t: S.t, pose: S.go_ ? 'walk' : S.p >= 4 ? 'cheer' : 'stand', flip: f >= .5 || S.p >= 4, home: 1, eyes: 1, happy: 1 });
+      const f = S.p % 1; zh(S.p > 3.5 ? Math.max(me[0], 108) : me[0], Y(me[1]) + 5, 1.32, { t: S.t, pose: S.go_ ? 'walk' : S.p >= 4 ? 'cheer' : 'stand', flip: f >= .5 || S.p >= 4, side: 1, home: 1, eyes: 1, happy: 1 });
       vignette(); if (S.sayT > 0 && S.say) label(S.say, W / 2, 128); if (S.p < 4) label(S.taps < 3 ? 'Нажимай, чтобы подниматься' : (Math.floor(S.p) + 2) + ' этаж', W / 2, H - 60, YE); if (S.taps < 3) finger(W / 2, H - 150, S.t);
     },
     kitchen() {
@@ -182,7 +182,7 @@ const GAMES = {
       // место, билетёрша
       ell(343, fl + 12, 32, 5, '#0a041a66'); box(319, fl - 44, 48, 50, 12, '#b0406a', INK, 3); box(325, fl - 38, 36, 26, 7, '#c9527c'); box(332, fl - 36, 22, 19, 4, TL, INK, 1.8); txt('7', 343, fl - 26, 16, INK); box(320, fl - 11, 46, 14, 5, '#c9527c', INK, 2.4); for (const X of [314, 362]) box(X, fl - 20, 10, 30, 4, '#8a2f55', INK, 2.4); ell(343, fl - 11, 14, 4.500, INK); ell(343, fl - 11, 5, 1.7, TL); if (S.prog < .72) label('Твоё место', 343, fl - 64); const on = S.m === 'on', wr = S.m === 'warn'; const ux = W - 40, uy = H - 22;
       if (on) { g.save(); g.globalCompositeOperation = 'lighter'; const q = g.createLinearGradient(ux, uy, hx, fl); q.addColorStop(0, 'rgba(255,240,170,.75)'); q.addColorStop(1, 'rgba(255,240,170,.28)'); poly([ux - 34, uy - 56, hx - 74, fl - 98, hx - 62, fl + 22], q); g.restore(); glow(hx, fl - 34, 96, GOLD, .6); }
-      if (!blink()) zh(hx, fl + 12, 1.55, { t: S.t, pose: S.win ? 'cheer' : S.walk ? 'sneak' : 'duck', happy: S.win, sad: S.end, eyes: 1 });
+      if (!blink()) zh(hx, fl + 12, 1.55, { t: S.t, pose: S.win ? 'cheer' : S.walk ? 'sneak' : 'duck', side: 1, happy: S.win, sad: S.end, eyes: 1 });
       at(ux, uy, 1.3, () => { usher(S.t, on, wr); }); if (wr) { label('Обернулась…', 260, uy - 116, OR); } else if (on) label('Замри!', 268, uy - 116, PK, '#fff'); else if (S.held < 1.2) { label('Держи палец', 130, uy - 60, YE); finger(130, uy - 34, S.t); }
     },
     down() { S.go = true; }, up() { if (S) S.go = false; }
