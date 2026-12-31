@@ -134,7 +134,7 @@ function song(name) {
   return SONGS[name] || (SONGS[name] = new Promise(ok => { WAIT[name] = z => { WAIT[name].ok = 1; ok(z); }; if (WK) WK.postMessage(name); else setTimeout(() => WAIT[name](here(name)), 30); }).then(z => { const b = AC.createBuffer(1, z.length, 32000); b.getChannelData(0).set(z); return b; }));
 }
 /* радио в машине */
-const RADIO = [['xmas', 'Ёлка FM', 'та самая классика'], ['south', 'Мемфис FM', 'в духе Three 6 Mafia'], ['smooth', 'Гладко FM', 'в духе Sade'], ['night', 'Ночь FM', 'в духе Aaliyah'], ['lobby', 'Лобби FM', 'в духе Hotel Lobby'], ['rock', 'Толя FM', 'в духе Linkin Park']];
+const RADIO = [['xmas', 'Christmas FM', 'та самая классика'], ['south', 'Мемфис FM', 'в духе Three 6 Mafia'], ['smooth', 'Гладко FM', 'в духе Sade'], ['night', 'Ночь FM', 'в духе Aaliyah'], ['lobby', 'Лобби FM', 'в духе Hotel Lobby'], ['rock', 'Толя FM', 'в духе Linkin Park']];
 const PLACE = { crate: 'night', bridge: 'lobby', studio: 'south', smooth: 'smooth', cinema: 'synth', mama: 'xmas' };
 const PL = { on: null, busy: false, src: null, gain: null, t0: 0, st: 0 };
 function stopSong(f) { if (PL.src) { const s = PL.src, q = PL.gain, t = AC.currentTime; q.gain.cancelScheduledValues(t); q.gain.setValueAtTime(q.gain.value, t); q.gain.linearRampToValueAtTime(0, t + f); try { s.stop(t + f + .05); } catch (e) {} } PL.src = PL.gain = null; PL.on = null; }
