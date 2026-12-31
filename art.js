@@ -17,9 +17,9 @@ function hairFront() { // зачёс вверх с волной, как на ф�
 /* Женя сбоку, лицом вправо: голова в профиль, ноги и руки шагают вперёд-назад, шарф развевается */
 function zhSide(o) {
   const ct = !!o.coat, hm = !!o.home, A = ct ? '#cf9f6a' : hm ? '#c9795a' : JK, A2 = ct ? '#9c6d40' : hm ? '#96503a' : JK2, A3 = ct ? '#a97a47' : hm ? '#a05a42' : '#4c5644', AC_ = ct ? '#deb584' : hm ? '#ecd6b8' : COL;
-  const t = o.t || 0, sn = o.pose === 'sneak' ? 1 : 0, ph = t * (sn ? 8 : 11), sw = Math.sin(ph), bob = Math.abs(Math.cos(ph)) * 1.8;
-  g.save(); g.scale(o.flip ? -1 : 1, 1); g.lineCap = g.lineJoin = 'round';
-  const leg = (p, far) => { const fx = Math.sin(p) * 9.5, up = Math.max(0, Math.cos(p)) * 5.5, L = [0, -26 + sn * 7, fx * .5 + 1.6 + up * .5 + sn * 3, -14 - up * .35, fx - 1, -5 - up]; line(L, INK, 9.6); line(L, hm ? (far ? '#6f543f' : '#8a6a52') : far ? '#20233f' : DEN, 7); at(fx - 1, -4 - up, 1, () => { box(-4.6, -3, 13, 7, 3, hm ? '#e9d3b4' : ct ? (far ? '#452718' : '#5a3524') : '#f4efe6', INK, 1.4); g.fillStyle = hm ? '#c9795a' : OR; g.fillRect(-3.4, 1.8, 10.6, 1.2); }, up * .05); };
+  const t = o.t || 0, sn = o.pose === 'sneak' ? 1 : 0, go = o.pose === 'walk' || sn ? 1 : 0, ph = go ? t * (sn ? 8 : 11) : 0, sw = Math.sin(ph), bob = Math.abs(Math.cos(ph)) * 1.8 * go;
+  g.save(); g.scale((o.flip ? -1 : 1) * (o.sx || 1), 1); g.lineCap = g.lineJoin = 'round';
+  const leg = (p, far) => { const fx = Math.sin(p) * 9.5, up = Math.max(0, Math.cos(p)) * 5.5 * go, L = [0, -26 + sn * 7, fx * .5 + 1.6 + up * .5 + sn * 3, -14 - up * .35, fx - 1, -5 - up]; line(L, INK, 9.6); line(L, hm ? (far ? '#6f543f' : '#8a6a52') : far ? '#20233f' : DEN, 7); at(fx - 1, -4 - up, 1, () => { box(-4.6, -3, 13, 7, 3, hm ? '#e9d3b4' : ct ? (far ? '#452718' : '#5a3524') : '#f4efe6', INK, 1.4); g.fillStyle = hm ? '#c9795a' : OR; g.fillRect(-3.4, 1.8, 10.6, 1.2); }, up * .05); };
   leg(ph + Math.PI, 1); leg(ph, 0); g.translate(sn * 3, -bob + sn * 9);
   const arm = (q, c) => { const ex = q * 6 - 2, ey = -36 + Math.abs(q), hx = q * 13 + 2.5, hy = -27 - Math.max(0, q) * 4; line([-.5, -45, ex, ey, hx, hy], INK, 10.4); line([-.5, -45, ex, ey, hx, hy], c, 7.6); hand(hx, hy, hx - ex, hy - ey, 1.08, 1); };
   arm(sw, A3);
@@ -46,11 +46,11 @@ function zhSide(o) {
   g.restore();
 }
 function zh0(o) {
-  if (o.side && (o.pose === 'walk' || o.pose === 'sneak')) return zhSide(o);
+  if (o.side === 2 || o.side && (o.pose === 'walk' || o.pose === 'sneak')) return zhSide(o);
   const ct = !!o.coat, hm = !!o.home, A = ct ? '#cf9f6a' : hm ? '#c9795a' : JK, A2 = ct ? '#9c6d40' : hm ? '#96503a' : JK2, A3 = ct ? '#b98852' : hm ? '#b0664a' : '#4c5644', AC_ = ct ? '#deb584' : hm ? '#ecd6b8' : COL;
   const t = o.t || 0, pose = o.pose || 'stand', walk = pose === 'walk' || pose === 'sneak', sp = pose === 'sneak' ? 8 : 11, sw = walk ? Math.sin(t * sp) : 0, sn = pose === 'sneak' || pose === 'duck' ? 1 : 0;
   const bob = walk ? Math.abs(Math.cos(t * sp)) * 1.8 : Math.sin(t * 2.4) * .6;
-  g.save(); g.scale(o.flip ? -1 : 1, 1); g.lineCap = 'round';
+  g.save(); g.scale((o.flip ? -1 : 1) * (o.sx || 1), 1); g.lineCap = 'round';
   const leg = (lx, q) => { if (o.back) { const up = Math.max(0, q) * 6; line([lx, -25, lx, -5 - up], INK, 9.4); line([lx, -25, lx, -5 - up], hm ? '#8a6a52' : DEN, 6.8); box(lx - 4.8, -7.5 - up, 9.6, 7.5, 3, hm ? '#e9d3b4' : ct ? '#5a3524' : '#f4efe6', INK, 1.4); return; } const up = Math.max(0, q) * 5, kx = lx + q * 6; line([lx, -25 + sn * 7, lx + q * 2 + sn * 4, -13, kx, -4 - up], INK, 9.4); line([lx, -25 + sn * 7, lx + q * 2 + sn * 4, -13, kx, -4 - up], hm ? '#8a6a52' : DEN, 6.8); box(kx - 4.5, -7 - up, 12, 7, 3, hm ? '#e9d3b4' : ct ? '#5a3524' : '#f4efe6', INK, 1.4); g.fillStyle = hm ? '#c9795a' : OR; g.fillRect(kx - 3.4, -2.2 - up, 10, 1.2); };
   leg(-4.6, sw); leg(4.6, -sw); g.translate(sn * 3, -bob + sn * 9);
   const arm = (sx, ax, ay, bx, by, front) => { line([sx, -46, ax, ay, bx, by], INK, 10.4); line([sx, -46, ax, ay, bx, by], front ? A : A3, 7.6); hand(bx, by, bx - ax, by - ay, 1.08, Math.sign(sx), pose === 'cheer' && !walk); };
@@ -70,11 +70,12 @@ function zh0(o) {
     box(-4.500, -54, 9, 7, 3, SK2); for (const q of [-1, 1]) ell(q * 13.4, -62.5, 2.7, 4, SK, INK, 1.3);
     const face = () => { g.beginPath(); g.moveTo(-12.7, -66); g.bezierCurveTo(-12.9, -61, -12.4, -58, -10.9, -55.200); g.bezierCurveTo(-9.4, -52.300, -6.6, -49.700, -4.4, -48.700); g.quadraticCurveTo(0, -47.500, 4.4, -48.700); g.bezierCurveTo(6.6, -49.700, 9.4, -52.300, 10.9, -55.200); g.bezierCurveTo(12.4, -58, 12.9, -61, 12.7, -66); g.bezierCurveTo(13, -80, -13, -80, -13, -66); g.closePath(); }; face(); g.fillStyle = SK; g.fill();
     g.save(); face(); g.clip(); g.beginPath(); g.moveTo(-14, -61); g.quadraticCurveTo(-10, -54, -4.5, -55.500); g.quadraticCurveTo(0, -57.500, 4.5, -55.500); g.quadraticCurveTo(10, -54, 14, -61); g.lineTo(14, -47); g.lineTo(-14, -47); g.closePath(); g.fillStyle = BRD + '88'; g.fill(); g.restore(); face(); g.strokeStyle = INK; g.lineWidth = 1.6; g.stroke();
+    g.save(); if (o.look) { g.translate(o.look * 3.5, 0); g.scale(1 - Math.abs(o.look) * .1, 1); } // лицо чуть повёрнуто
     line([.2, -62.5, 1.4, -58.8, -.6, -58.4], '#cf8f73', 1.3);
     if (o.sad) { g.beginPath(); g.arc(0, -51.4, 2.7, Math.PI + .3, -.3); g.strokeStyle = '#96382f'; g.lineWidth = 1.5; g.stroke(); } else if (o.happy || pose === 'cheer') { g.beginPath(); g.moveTo(-4, -56.2); g.quadraticCurveTo(0, -50.600, 4, -56.2); g.closePath(); g.fillStyle = '#fff'; g.fill(); g.strokeStyle = '#7c2b28'; g.lineWidth = 1.2; g.stroke(); } else { g.beginPath(); g.moveTo(-3.2, -54.6); g.quadraticCurveTo(.6, -52.8, 4, -55.2); g.strokeStyle = '#96382f'; g.lineWidth = 1.5; g.stroke(); }
     if (o.eyes) for (const q of [-1, 1]) eye(q * 5.5, -63.6, q, 1.08, t, '#7d9ab0', HR);
     else { for (const e of [-5.9, 5.9]) { const q = g.createLinearGradient(0, -69, 0, -58); q.addColorStop(0, '#3b2430'); q.addColorStop(1, '#b46a5c'); circ(e, -63.5, 5.2, q, '#e8b45c', 1.4); line([e - 3, -65.6, e - .4, -67], '#ffffffaa', 1.2); } line([-1, -64.600, 1, -64.600], '#e8b45c', 1.4); line([-11, -65, -13.2, -65.4], '#e8b45c', 1.3); line([11, -65, 13.2, -65.4], '#e8b45c', 1.3); line([-9, -70.6, -3.5, -70.8], HR, 1.6); line([3.5, -70.8, 9, -70.6], HR, 1.6); }
-    hairFront();
+    g.restore(); hairFront();
   }
   if (o.phones) { g.beginPath(); g.arc(0, -66, 16.4, Math.PI * 1.02, -.02 * Math.PI); g.strokeStyle = INK; g.lineWidth = 5; g.stroke(); g.strokeStyle = '#5a3524'; g.lineWidth = 1.8; g.stroke(); for (const q of [-1, 1]) { box(q * 15 - 2.6, -68.5, 5.2, 10.5, 2.4, '#5a3524', INK, 1.3); circ(q * 15, -63.2, 1.2, '#d9b48a'); } }
   if (pose === 'phone') box(9.6, -64, 4.6, 10, 1.4, INK);
