@@ -11,7 +11,7 @@
 <meta property="og:description" content="Новогодняя миссия: пластинка опустела, полночь под угрозой">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://julia-mirku.github.io/zhenya-2027/">
-<meta property="og:image" content="https://julia-mirku.github.io/zhenya-2027/cover.jpg?v=1">
+<meta property="og:image" content="https://julia-mirku.github.io/zhenya-2027/cover.jpg?v=2">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23150d2b'/><circle cx='16' cy='16' r='10.500' fill='none' stroke='%232fd6c8' stroke-width='1.500'/><circle cx='16' cy='16' r='6' fill='%23ff4f9a'/><circle cx='16' cy='16' r='1.500' fill='%23fff'/></svg>">
 <style>
 @font-face{font-family:Man;src:url(manrope-cyrillic.woff2) format("woff2");font-weight:200 800;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -22,13 +22,13 @@ body{background:radial-gradient(circle at 50% 30%,#4a1f7a,#150d2b 70%)}
 #stage{position:absolute;overflow:hidden;background:#150d2b}
 canvas{display:block;width:100%;height:100%;touch-action:none}
 .big #stage{border-radius:26px;box-shadow:0 0 0 6px #0a041a,0 30px 80px #0009}
-#bar{position:absolute;right:calc(10px + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));display:flex;gap:8px;z-index:3}
+#bar{position:absolute;right:calc(10px + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));display:flex;gap:6px;z-index:3}
 button{font:800 17px/1.15 Man,system-ui,sans-serif;color:#150d2b;border:3px solid #150d2b;border-radius:16px;background:linear-gradient(#ff7ab8,#ff4f9a);padding:13px 20px;cursor:pointer;box-shadow:0 4px 0 #150d2b;transition:transform .08s,box-shadow .08s,background .15s;touch-action:manipulation}
 @media(hover:hover){button:hover{filter:brightness(1.06)}}
 button:active{transform:translateY(4px);box-shadow:0 0 0 #150d2b}
 button:focus-visible{outline:3px solid #2fd6c8;outline-offset:3px}
 button.alt{background:linear-gradient(#fff,#efe6ff)}
-#bar button{width:46px;height:46px;padding:0;border-radius:14px;background:#fff;display:grid;place-items:center}
+#bar button{width:44px;height:44px;padding:0;border-radius:14px;background:#fff;display:grid;place-items:center}
 @media(hover:hover){#bar button:hover{background:#ffe1ef}}
 #bar svg{width:22px;height:22px}
 #ov{position:absolute;inset:0;z-index:5;display:none;place-items:center;padding:16px;background:#12083099;overflow:auto;touch-action:pan-y}
@@ -53,6 +53,7 @@ button.alt{background:linear-gradient(#fff,#efe6ff)}
 .list i{font-style:normal;font-size:13.5px;color:#5d4f86;font-weight:700;white-space:nowrap}
 .card:has(.wish){padding:18px 16px 16px}.card:has(.wish) h2{font-size:28px;color:#c81f6a}.wish{line-height:1.36!important}.sign{font-weight:800!important;margin-top:6px!important}.card:has(.wish) .row{display:grid;grid-template-columns:1.55fr 1fr;gap:10px;margin-top:14px}.card:has(.wish) button{padding:13px 6px;font-size:16px}
 .feed .post{background:#fff;border:3px solid #150d2b;border-radius:14px;padding:14px;text-align:left;font-size:17px}.feed .com{text-align:left;font-size:15px;background:#efe6ff;border-radius:12px;padding:10px 13px}
+@media (max-height:640px){.recs{display:none}}
 @media (orientation:landscape) and (max-height:480px){#ov,#ov.clear{position:fixed;place-items:center}#bar{position:fixed}}
 </style>
 </head>
@@ -61,15 +62,16 @@ button.alt{background:linear-gradient(#fff,#efe6ff)}
 <canvas id="c" aria-label="Игра про Женю"></canvas>
 <div id="bar">
 <button id="bList" aria-label="Все игры"><svg viewBox="0 0 24 24" fill="none" stroke="#150d2b" stroke-width="3" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<button id="bHelp" aria-label="Что делать"><svg viewBox="0 0 24 24" fill="none" stroke="#150d2b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7.500 8.500a4.500 4.500 0 1 1 6.500 4c-1.500.8-2 1.500-2 3"/><path d="M12 20v.01"/></svg></button>
 <button id="bSnd" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="#150d2b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#150d2b" d="M4 9.5h3.5L12 5.5v13l-4.500-4H4z"/><path id="sOn" d="M15.500 9q2.500 3 0 6M18.500 6.500q4.500 5.500 0 11"/><path id="sOff" style="display:none" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
 </div>
 <div id="ov"></div>
 </div>
-<script src="lib.js?v=1"></script>
-<script src="art.js?v=1"></script>
-<script src="voice.js?v=1"></script>
-<script src="music.js?v=1"></script>
-<script src="games.js?v=1"></script>
-<script src="main.js?v=1"></script>
+<script src="lib.js?v=2"></script>
+<script src="art.js?v=2"></script>
+<script src="voice.js?v=2"></script>
+<script src="music.js?v=2"></script>
+<script src="games.js?v=2"></script>
+<script src="main.js?v=2"></script>
 </body>
 </html>

@@ -81,9 +81,10 @@ function relight(x, y, w, h, k) {
 /* живой персонаж со светом: рисуется в свой холст, затем кладётся на сцену */
 const buf = document.createElement('canvas'), bufG = buf.getContext('2d');
 function lit(x, y, s, l, t, w, h, f) {
+  if (s < .86 || QF <= .6) return at(x, y, s, f); // мелким фигурам на карте отдельный холст не нужен
   const z = Math.min(6, Math.max(1.5, s * k * dpr)), bw = Math.ceil(w * z), bh = Math.ceil(h * z);
   if (buf.width < bw || buf.height < bh) { buf.width = Math.max(buf.width, bw); buf.height = Math.max(buf.height, bh); }
-  const keep = g; g = bufG; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, bw + 1, bh + 1); g.setTransform(z, 0, 0, z, l * z, t * z); f(); if (QF > .6) relight(-l, -t, w, h, .8); g = keep;
+  const keep = g; g = bufG; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, bw + 1, bh + 1); g.setTransform(z, 0, 0, z, l * z, t * z); f(); relight(-l, -t, w, h, .8); g = keep;
   g.drawImage(buf, 0, 0, bw, bh, x - l * s, y - t * s, w * s, h * s);
 }
 const FL = [];
@@ -116,12 +117,13 @@ function vignette() {
    Берётся середина замеров, поэтому одна заминка ничего не портит. Если мягкая картинка скорости не добавила
    (телефон сам держит 30 кадров, например при экономии заряда), чёткость возвращается */
 let QF = 1; const QA = []; let q0 = null, qlock = 0, qok = 0, qup = 0;
+const qsave = () => { try { localStorage.setItem(KEY + 'q', cap + ',' + QF); } catch (e) {} };
 function quality(ms) {
-  if (ms > 400 || document.hidden || T < .6) return; QA.push(ms); if (QA.length < 60 && !(QA.length >= 15 && ms > 90)) return;
+  if (ms > 400 || document.hidden || T < .6) return; QA.push(ms); if (QA.length < 60 && !(QA.length >= 15 && ms > 90) && !(QA.length >= 24 && ms > 30)) return;
   const m = QA.sort((a, b) => a - b)[QA.length >> 1]; QA.length = 0;
-  if (m <= 23) { q0 = null; if (cap < 2.5 && m < 18 && qup < 2 && scene !== play && ++qok >= 8) { qok = 0; qup++; cap += .5; QF = Math.min(1, QF + .25); fit(); } return; } qok = 0; if (m < qlock * 1.35) return;
-  if (cap > 1) { if (!q0) q0 = { m, cap, QF }; cap = Math.max(1, Math.min(cap, dpr) - .5); QF = Math.max(.4, QF - .25); fit(); }
-  else if (q0 && m > q0.m * .85) { cap = q0.cap; QF = q0.QF; qlock = m; q0 = null; fit(); }
+  if (m <= 23) { q0 = null; if (cap < 2.5 && m < 18 && qup < 2 && scene !== play && ++qok >= 8) { qok = 0; qup++; cap += .5; QF = Math.min(1, QF + .25); fit(); qsave(); } return; } qok = 0; if (m < qlock * 1.35) return;
+  if (cap > 1) { if (!q0) q0 = { m, cap, QF }; cap = Math.max(1, Math.min(cap, dpr) - .5); QF = Math.max(.4, QF - .25); fit(); qsave(); }
+  else if (q0 && m > q0.m * .85) { cap = q0.cap; QF = q0.QF; qlock = m; q0 = null; fit(); qsave(); }
   else { qlock = m; q0 = null; }
 }
 /* телефон выгрузил графику, пока игра была свёрнута: готовые рисунки нарисовать заново */
