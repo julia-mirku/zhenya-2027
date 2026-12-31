@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#150d2b">
+<title>Женя. Ростов Сити</title>
+<meta property="og:title" content="Женя. Ростов Сити">
+<meta property="og:description" content="Новогодняя миссия: пластинка опустела, полночь под угрозой">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://julia-mirku.github.io/zhenya-2027/">
+<meta property="og:image" content="https://julia-mirku.github.io/zhenya-2027/cover.jpg?v=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23150d2b'/><circle cx='16' cy='16' r='10.500' fill='none' stroke='%232fd6c8' stroke-width='1.500'/><circle cx='16' cy='16' r='6' fill='%23ff4f9a'/><circle cx='16' cy='16' r='1.500' fill='%23fff'/></svg>">
+<style>
+@font-face{font-family:Man;src:url(manrope-cyrillic.woff2) format("woff2");font-weight:200 800;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Man;src:url(manrope-latin.woff2) format("woff2");font-weight:200 800}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;position:fixed;inset:0;width:100%;background:#150d2b;color:#150d2b;font-family:Man,system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
+body{background:radial-gradient(circle at 50% 30%,#4a1f7a,#150d2b 70%)}
+#stage{position:absolute;overflow:hidden;background:#150d2b}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+.big #stage{border-radius:26px;box-shadow:0 0 0 6px #0a041a,0 30px 80px #0009}
+#bar{position:absolute;right:calc(10px + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));display:flex;gap:8px;z-index:3}
+button{font:800 17px/1.15 Man,system-ui,sans-serif;color:#150d2b;border:3px solid #150d2b;border-radius:16px;background:linear-gradient(#ff7ab8,#ff4f9a);padding:13px 20px;cursor:pointer;box-shadow:0 4px 0 #150d2b;transition:transform .08s,box-shadow .08s,background .15s;touch-action:manipulation}
+@media(hover:hover){button:hover{filter:brightness(1.06)}}
+button:active{transform:translateY(4px);box-shadow:0 0 0 #150d2b}
+button:focus-visible{outline:3px solid #2fd6c8;outline-offset:3px}
+button.alt{background:linear-gradient(#fff,#efe6ff)}
+#bar button{width:46px;height:46px;padding:0;border-radius:14px;background:#fff;display:grid;place-items:center}
+@media(hover:hover){#bar button:hover{background:#ffe1ef}}
+#bar svg{width:22px;height:22px}
+#ov{position:absolute;inset:0;z-index:5;display:none;place-items:center;padding:16px;background:#12083099;overflow:auto;touch-action:pan-y}
+#ov.on{display:grid}
+#ov.clear{pointer-events:none}#ov.clear>*{pointer-events:auto}
+#ov.clear{background:none;place-items:end center;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.card{width:100%;max-width:350px;background:linear-gradient(#fff9f0,#ffe3ee);border:4px solid #150d2b;border-radius:26px;padding:22px 20px 20px;text-align:center;box-shadow:0 8px 0 #150d2b;animation:pop .28s cubic-bezier(.2,1.4,.5,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.card h2{font-size:25px;line-height:1.12;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.card p{margin-top:10px;font-size:16px;line-height:1.42;font-weight:600;text-wrap:pretty}
+.num{font-size:58px;line-height:1;font-weight:800;color:#c81f6a;margin-top:12px;font-variant-numeric:tabular-nums}
+.sub{font-size:14.5px;font-weight:700;color:#5d4f86;margin-top:6px}
+.badge{display:inline-block;margin-top:12px;background:#c8f5ea;border-radius:12px;padding:8px 14px;font-weight:800;font-size:15px}
+.badge.no{background:#e6eaf7}
+.row{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.row.start{margin:0;width:min(300px,86%)}
+.recs{display:grid;grid-template-columns:1fr auto;gap:5px 14px;margin-top:14px;text-align:left;font-size:15px;font-weight:700}
+.recs b{font-weight:800;color:#c81f6a;font-variant-numeric:tabular-nums;text-align:right}
+.list{display:grid;gap:9px;margin-top:16px}
+.list button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;background:#fff;padding:11px 14px;font-size:16px}
+@media(hover:hover){.list button:hover{background:#ffe1ef}}
+.list i{font-style:normal;font-size:13.5px;color:#5d4f86;font-weight:700;white-space:nowrap}
+.card:has(.wish){padding:18px 16px 16px}.card:has(.wish) h2{font-size:28px;color:#c81f6a}.wish{line-height:1.36!important}.sign{font-weight:800!important;margin-top:6px!important}.card:has(.wish) .row{display:grid;grid-template-columns:1.55fr 1fr;gap:10px;margin-top:14px}.card:has(.wish) button{padding:13px 6px;font-size:16px}
+.feed .post{background:#fff;border:3px solid #150d2b;border-radius:14px;padding:14px;text-align:left;font-size:17px}.feed .com{text-align:left;font-size:15px;background:#efe6ff;border-radius:12px;padding:10px 13px}
+@media (orientation:landscape) and (max-height:480px){#ov,#ov.clear{position:fixed;place-items:center}#bar{position:fixed}}
+</style>
+</head>
+<body>
+<div id="stage">
+<canvas id="c" aria-label="Игра про Женю"></canvas>
+<div id="bar">
+<button id="bList" aria-label="Все игры"><svg viewBox="0 0 24 24" fill="none" stroke="#150d2b" stroke-width="3" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<button id="bSnd" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="#150d2b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#150d2b" d="M4 9.5h3.5L12 5.5v13l-4.500-4H4z"/><path id="sOn" d="M15.500 9q2.500 3 0 6M18.500 6.500q4.500 5.500 0 11"/><path id="sOff" style="display:none" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+</div>
+<div id="ov"></div>
+</div>
+<script src="lib.js?v=1"></script>
+<script src="art.js?v=1"></script>
+<script src="voice.js?v=1"></script>
+<script src="music.js?v=1"></script>
+<script src="games.js?v=1"></script>
+<script src="main.js?v=1"></script>
+</body>
+</html>
